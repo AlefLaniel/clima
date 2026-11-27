@@ -1,0 +1,5 @@
+Com base no arquivo @attachment:tasks.md anexado, faça a implementação da fase 1 do projeto.
+
+Para cada task, verifique os critérios de aprovação antes de ir para a próxima task.
+
+Ao termina e aprovar uma task, marque os itens feitos com [x].
