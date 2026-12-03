@@ -1,0 +1,113 @@
+batch_id: "B04"
+completed_tasks: ["Task 10", "Task 11", "Task 12", "Task 13"]
+blocked_tasks: []
+files_changed:
+  "Task 10":
+    - file: "src/main.ts"
+      change_type: "modified"
+      description: "Connected the search form and trimmed submit input validation"
+  "Task 11":
+    - file: "src/main.ts"
+      change_type: "modified"
+      description: "Added the empty, loading, and result UI state transitions"
+  "Task 12":
+    - file: "index.html"
+      change_type: "modified"
+      description: "Added the invitation empty state"
+    - file: "src/style.css"
+      change_type: "modified"
+      description: "Styled the empty state and exclusive state visibility"
+  "Task 13":
+    - file: "index.html"
+      change_type: "modified"
+      description: "Added the loading indicator"
+    - file: "src/style.css"
+      change_type: "modified"
+      description: "Added the spinner and loading layout"
+upstream_artifacts_consumed:
+  "Task 10":
+    - artifact: ".docs/prd.md#2.1"
+      used_for: "Enter and button submission flow"
+    - artifact: ".docs/prd.md#2.2"
+      used_for: "Placeholder, trim, and empty-input validation"
+  "Task 11":
+    - artifact: ".docs/prd.md#2.1"
+      used_for: "Loading to result or empty transitions"
+    - artifact: ".docs/prd.md#2.3"
+      used_for: "Empty, loading, and result behavior"
+  "Task 12":
+    - artifact: ".docs/prd.md#2.3"
+      used_for: "Initial and unsuccessful-search empty state"
+    - artifact: ".docs/prd.md#5.5"
+      used_for: "Inviting empty-state message"
+  "Task 13":
+    - artifact: ".docs/prd.md#2.3"
+      used_for: "Loading input and button feedback"
+    - artifact: ".docs/prd.md#5.6"
+      used_for: "Visible loading indicator"
+evidence_mapping:
+  "Task 10":
+    - upstream: ".docs/prd.md#2.2"
+      output: "src/main.ts#form submit"
+      evidence: "Form submit handles Enter and button; blank trim returns before searchWeather"
+  "Task 11":
+    - upstream: ".docs/prd.md#2.3"
+      output: "src/main.ts#setUiState"
+      evidence: "Initial empty state; loading; result or empty after searchWeather"
+  "Task 12":
+    - upstream: ".docs/prd.md#5.5"
+      output: "index.html#empty-state"
+      evidence: "Invitation message is visible initially and after null result"
+  "Task 13":
+    - upstream: ".docs/prd.md#5.6"
+      output: "index.html#loading-state"
+      evidence: "Spinner remains while searchWeather is pending; input and button are disabled"
+traceability:
+  - requirement: "REQ-SEARCH-INPUT"
+    plan_item: "PRD 2.1, 2.2"
+    task: "Task 10"
+    files: ["src/main.ts"]
+    status: "completed"
+  - requirement: "REQ-UI-STATES"
+    plan_item: "PRD 2.1, 2.3"
+    task: "Task 11"
+    files: ["src/main.ts", "index.html", "src/style.css"]
+    status: "completed"
+  - requirement: "REQ-EMPTY-STATE"
+    plan_item: "PRD 2.3, 5.5"
+    task: "Task 12"
+    files: ["index.html", "src/style.css"]
+    status: "completed"
+  - requirement: "REQ-LOADING-STATE"
+    plan_item: "PRD 2.3, 5.6"
+    task: "Task 13"
+    files: ["index.html", "src/style.css"]
+    status: "completed"
+protocol_violation: false
+errors: []
+warnings: []
+test_results:
+  "Task 10":
+    command: "npm run build"
+    passed: 1
+    failed: 0
+    skipped: 0
+    failures: []
+  "Task 11":
+    command: "npm run build"
+    passed: 1
+    failed: 0
+    skipped: 0
+    failures: []
+  "Task 12":
+    command: "npm run build"
+    passed: 1
+    failed: 0
+    skipped: 0
+    failures: []
+  "Task 13":
+    command: "npm run build"
+    passed: 1
+    failed: 0
+    skipped: 0
+    failures: []

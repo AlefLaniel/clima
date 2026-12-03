@@ -27,7 +27,16 @@
       </header>
 
       <main id="weather-card" class="weather-card">
-        <div id="weather-result" class="weather-result">
+        <div id="empty-state" class="empty-state">
+          <p>Pesquise uma cidade para ver o clima</p>
+        </div>
+
+        <div id="loading-state" class="loading-state" hidden>
+          <span class="loading-spinner" aria-hidden="true"></span>
+          <p>Buscando clima...</p>
+        </div>
+
+        <div id="weather-result" class="weather-result" hidden>
           <aside
             id="weather-sidebar"
             class="weather-sidebar"

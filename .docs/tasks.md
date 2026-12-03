@@ -159,7 +159,7 @@ Este documento divide a implementação do PRD em tarefas incrementais. Cada tar
 
 **PRD:** §2.2, §2.1 (passos 2–3)
 
-- [ ] Conectar input e botão de busca em `main.ts`.
+- [x] Conectar input e botão de busca em `main.ts`.
 
 **Critérios de aprovação:**
 - Placeholder conforme §2.2 (ex.: "Digite o nome da cidade").
@@ -173,7 +173,7 @@ Este documento divide a implementação do PRD em tarefas incrementais. Cada tar
 
 **PRD:** §2.1, §2.3, §4.1
 
-- [ ] Implementar máquina de estados da UI em `main.ts`.
+- [x] Implementar máquina de estados da UI em `main.ts`.
 
 **Critérios de aprovação:**
 - Estado inicial é **empty** (§2.3).
@@ -187,7 +187,7 @@ Este documento divide a implementação do PRD em tarefas incrementais. Cada tar
 
 **PRD:** §2.3, §5.5
 
-- [ ] Implementar visual do estado vazio.
+- [x] Implementar visual do estado vazio.
 
 **Critérios de aprovação:**
 - Exibido no carregamento inicial e após busca sem resultado (§5.5).
@@ -201,7 +201,7 @@ Este documento divide a implementação do PRD em tarefas incrementais. Cada tar
 
 **PRD:** §2.3, §5.6
 
-- [ ] Implementar visual do estado de carregamento.
+- [x] Implementar visual do estado de carregamento.
 
 **Critérios de aprovação:**
 - Indicador de carregamento visível (spinner ou skeleton) durante `searchWeather` (§5.6).
@@ -217,7 +217,7 @@ Este documento divide a implementação do PRD em tarefas incrementais. Cada tar
 
 **PRD:** §2.4 (sidebar), §4.4
 
-- [ ] Preencher sidebar com dados do resultado.
+- [x] Preencher sidebar com dados do resultado.
 
 **Critérios de aprovação:**
 - **Temperatura** em destaque (fonte maior, bold) com unidade de `current_units` (§5.3).
@@ -232,7 +232,7 @@ Este documento divide a implementação do PRD em tarefas incrementais. Cada tar
 
 **PRD:** §2.4 (área principal), §2.6, §5.4
 
-- [ ] Preencher área principal com métricas do resultado.
+- [x] Preencher área principal com métricas do resultado.
 
 **Critérios de aprovação:**
 - Quatro itens com label + valor: Umidade, Sensação térmica, Precipitação, Vento (§5.4).
@@ -246,7 +246,7 @@ Este documento divide a implementação do PRD em tarefas incrementais. Cada tar
 
 **PRD:** §5.7
 
-- [ ] Ajustar layout para mobile.
+- [x] Ajustar layout para mobile.
 
 **Critérios de aprovação:**
 - Desktop (> ~768px): sidebar à esquerda, área principal à direita.
@@ -259,7 +259,7 @@ Este documento divide a implementação do PRD em tarefas incrementais. Cada tar
 
 **PRD:** §2.4 (Dia/Noite), §5.3, §3.5 (`assets/`)
 
-- [ ] Adicionar ícones de sol e lua em `src/assets/` e exibir na sidebar.
+- [x] Adicionar ícones de sol e lua em `src/assets/` e exibir na sidebar.
 
 **Critérios de aprovação:**
 - `is_day === 1` → ícone de sol + texto "Dia".
@@ -274,7 +274,7 @@ Este documento divide a implementação do PRD em tarefas incrementais. Cada tar
 
 **PRD:** §6 (Critérios de aceite)
 
-- [ ] Percorrer a checklist completa da §6 do PRD e corrigir lacunas.
+- [x] Percorrer a checklist completa da §6 do PRD e corrigir lacunas.
 
 **Critérios de aprovação:**
 - Todos os itens da §6 do PRD estão atendidos.

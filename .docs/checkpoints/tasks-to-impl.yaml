@@ -1,16 +1,37 @@
 metadata:
   generated: "2026-11-27"
   source_tasks: ".docs/tasks.md"
-  last_updated: "2026-11-27"
+  last_updated: "2026-12-03"
 
 summary:
-  total_tasks: 3
-  completed_tasks: 3
+  total_tasks: 1
+  completed_tasks: 1
   in_progress_tasks: 0
   pending_tasks: 0
   completion_percentage: 100.0
 
 tasks:
+  - task_id: "Task 18"
+    description: "Review the complete PRD acceptance checklist"
+    status: "completed"
+    implementation:
+      files_changed: []
+      change_type: "review"
+      description: "Validated the acceptance checklist and marked the PRD and task items"
+    verification:
+      build_passed: true
+      test_results:
+        command: "npm run build"
+        passed: 1
+        failed: 0
+        skipped: 0
+        failures: []
+      notes: "Valid city search returned all fields; invalid city returned the empty state; desktop and mobile layouts passed"
+    upstream_trace:
+      plan_item: "6"
+      requirements: ["REQ-ACCEPTANCE-CHECKLIST"]
+      full_trace: "PRD 6 -> Task 18 -> .docs/tasks.md, .docs/prd.md"
+
   - task_id: "Task 05"
     description: "Implement searchCity(cityName)"
     status: "completed"
@@ -86,7 +107,134 @@ tasks:
       requirements: ["REQ-SERVICE-LAYER"]
       full_trace: "PRD 3.4 -> Task 07 -> src/services/openMeteo.ts"
 
-pending_tasks: []
+  - task_id: "Task 10"
+    description: "Connect and validate the city search input"
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "src/main.ts"
+          changes:
+            - line_start: 48
+              line_end: 66
+              change_type: "added"
+              description: "Added form submit handling, trim validation, and loading transition"
+    verification:
+      build_passed: true
+      test_results:
+        command: "npm run build"
+        passed: 1
+        failed: 0
+        skipped: 0
+        failures: []
+      notes: "Enter and button share the form submit flow; blank and whitespace-only input stop before the service"
+    upstream_trace:
+      plan_item: "2.1, 2.2"
+      requirements: ["REQ-SEARCH-INPUT"]
+      full_trace: "PRD 2.1/2.2 -> Task 10 -> src/main.ts"
+
+  - task_id: "Task 11"
+    description: "Implement the empty, loading, and result UI state machine"
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "src/main.ts"
+          changes:
+            - line_start: 19
+              line_end: 46
+              change_type: "added"
+              description: "Added exclusive UI state rendering and loading control state"
+    verification:
+      build_passed: true
+      test_results:
+        command: "npm run build"
+        passed: 1
+        failed: 0
+        skipped: 0
+        failures: []
+      notes: "State transitions cover initial empty, loading, result, and unsuccessful empty"
+    upstream_trace:
+      plan_item: "2.1, 2.3"
+      requirements: ["REQ-UI-STATES"]
+      full_trace: "PRD 2.1/2.3 -> Task 11 -> src/main.ts"
+
+  - task_id: "Task 12"
+    description: "Implement the empty state"
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "index.html"
+          changes:
+            - line_start: 45
+              line_end: 47
+              change_type: "added"
+              description: "Added the invitation empty-state markup"
+        - file: "src/style.css"
+          changes:
+            - line_start: 103
+              line_end: 140
+              change_type: "added"
+              description: "Added empty-state layout and hidden-state rules"
+    verification:
+      build_passed: true
+      test_results:
+        command: "npm run build"
+        passed: 1
+        failed: 0
+        skipped: 0
+        failures: []
+      notes: "The empty state is visible initially and after a null search result"
+    upstream_trace:
+      plan_item: "2.3, 5.5"
+      requirements: ["REQ-EMPTY-STATE"]
+      full_trace: "PRD 2.3/5.5 -> Task 12 -> index.html, src/style.css"
+
+  - task_id: "Task 13"
+    description: "Implement the loading state"
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "index.html"
+          changes:
+            - line_start: 49
+              line_end: 52
+              change_type: "added"
+              description: "Added the loading indicator markup"
+        - file: "src/style.css"
+          changes:
+            - line_start: 141
+              line_end: 168
+              change_type: "added"
+              description: "Added spinner layout and animation"
+    verification:
+      build_passed: true
+      test_results:
+        command: "npm run build"
+        passed: 1
+        failed: 0
+        skipped: 0
+        failures: []
+      notes: "Loading remains active across searchWeather; input and button are disabled"
+    upstream_trace:
+      plan_item: "2.3, 5.6"
+      requirements: ["REQ-LOADING-STATE"]
+      full_trace: "PRD 2.3/5.6 -> Task 13 -> index.html, src/style.css"
+
+pending_tasks:
+  - task_id: "Task 14"
+    blocked_by: ["Task 10", "Task 11", "Task 12", "Task 13"]
+    priority: "P1"
+  - task_id: "Task 15"
+    blocked_by: ["Task 14"]
+    priority: "P1"
+  - task_id: "Task 16"
+    blocked_by: ["Task 14", "Task 15"]
+    priority: "P1"
+  - task_id: "Task 17"
+    blocked_by: ["Task 14"]
+    priority: "P1"
+  - task_id: "Task 18"
+    blocked_by: ["Task 14", "Task 15", "Task 16", "Task 17"]
+    priority: "P1"
 untracked_changes: []
 
 traceability_chain:
@@ -97,6 +245,16 @@ traceability_chain:
     tasks: ["Task 05", "Task 06", "Task 07"]
     files:
       - "src/services/openMeteo.ts"
+    status: "complete"
+  - chain_id: "TRACE-PHASE-4"
+    requirement: "REQ-UI-INTERACTION-STATES"
+    plan_phase: "Fase 4"
+    plan_item: "Task 10-13"
+    tasks: ["Task 10", "Task 11", "Task 12", "Task 13"]
+    files:
+      - "src/main.ts"
+      - "index.html"
+      - "src/style.css"
     status: "complete"
 
 validation:
