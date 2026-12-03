@@ -7,7 +7,76 @@
     <title>Clima</title>
   </head>
   <body>
-    <div id="app"></div>
+    <div id="app" class="app">
+      <header class="search-header">
+        <h1 class="sr-only">Clima</h1>
+        <form id="search-form" class="search-form" role="search">
+          <label for="city-input" class="sr-only">Nome da cidade</label>
+          <input
+            type="text"
+            id="city-input"
+            class="search-input"
+            name="city"
+            placeholder="Digite o nome da cidade"
+            autocomplete="off"
+          />
+          <button type="submit" id="search-button" class="search-button">
+            Buscar
+          </button>
+        </form>
+      </header>
+
+      <main id="weather-card" class="weather-card">
+        <div id="weather-result" class="weather-result">
+          <aside
+            id="weather-sidebar"
+            class="weather-sidebar"
+            aria-label="Resumo do clima"
+          >
+            <p id="weather-temperature" class="weather-temperature"></p>
+            <h2 id="weather-location" class="weather-location"></h2>
+            <p id="weather-date" class="weather-date"></p>
+            <div id="weather-day-night" class="weather-day-night">
+              <span
+                id="weather-day-night-icon"
+                class="weather-day-night-icon"
+                aria-hidden="true"
+              ></span>
+              <span
+                id="weather-day-night-text"
+                class="weather-day-night-text"
+              ></span>
+            </div>
+            <p id="weather-condition" class="weather-condition"></p>
+          </aside>
+
+          <section
+            id="weather-main"
+            class="weather-main"
+            aria-label="Detalhes do clima"
+          >
+            <dl class="metrics-list">
+              <div class="metric-item" id="metric-humidity">
+                <dt class="metric-label">Umidade</dt>
+                <dd id="weather-humidity" class="metric-value"></dd>
+              </div>
+              <div class="metric-item" id="metric-apparent-temperature">
+                <dt class="metric-label">Sensação térmica</dt>
+                <dd id="weather-apparent-temperature" class="metric-value"></dd>
+              </div>
+              <div class="metric-item" id="metric-precipitation">
+                <dt class="metric-label">Precipitação</dt>
+                <dd id="weather-precipitation" class="metric-value"></dd>
+              </div>
+              <div class="metric-item" id="metric-wind">
+                <dt class="metric-label">Vento</dt>
+                <dd id="weather-wind" class="metric-value"></dd>
+              </div>
+            </dl>
+          </section>
+        </div>
+      </main>
+    </div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
